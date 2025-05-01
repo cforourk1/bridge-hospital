@@ -30,8 +30,8 @@ table doctors {
   specialty text [not null]
 }
 
-Ref: patients.id < appointments.patient_id
-Ref: doctors.id < appointments.doctor_id
+Ref: patients.id < appointments.patient_id [delete: cascade]
+Ref: doctors.id < appointments.doctor_id [delete: cascade]
 ```
 
 </details>
