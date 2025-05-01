@@ -87,10 +87,10 @@ We could continue to add more conditionals for better input validation... but
 PostgreSQL is already doing some of that for us! If we try to run an invalid query,
 an error will be thrown with a [five-character error code](https://www.postgresql.org/docs/current/errcodes-appendix.html).
 
-16. Another error-handling middleware is defined in `app.js`. What does the `23505`
+16. Another error-handling middleware is defined in `app.js`. What does the `23503`
     error code indicate?
-17. In the event of a 23505 error, what response is sent to the client?
-18. What happens if the error code is not 23505 or if the error does not have a code?
+17. In the event of a 23503 error, what response is sent to the client?
+18. What happens if the error code is not 23503 or if the error does not have a code?
 19. Run `npm run test`, which will guide you through handling some more error codes.
     After each test case fails, you will see details about the corresponding PostgreSQL
     error printed in the terminal (you might have to scroll up). Use that information
