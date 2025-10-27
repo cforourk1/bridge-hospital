@@ -6,7 +6,7 @@ import { getAppointmentsByPatientId } from "#db/queries/appointments";
 import { getDoctorsByPatientId } from "#db/queries/doctors";
 import { getPatientById, getPatients } from "#db/queries/patients";
 
-router.route("/").get(async (req, res) => {
+router.get("/", async (req, res) => {
   const patients = await getPatients();
   res.send(patients);
 });
@@ -19,16 +19,16 @@ router.param("id", async (req, res, next, id) => {
   next();
 });
 
-router.route("/:id").get((req, res) => {
+router.get("/:id", (req, res) => {
   res.send(req.patient);
 });
 
-router.route("/:id/appointments").get(async (req, res) => {
+router.get("/:id/appointments", async (req, res) => {
   const appointments = await getAppointmentsByPatientId(req.patient.id);
   res.send(appointments);
 });
 
-router.route("/:id/doctors").get(async (req, res) => {
+router.get("/:id/doctors", async (req, res) => {
   const doctors = await getDoctorsByPatientId(req.patient.id);
   res.send(doctors);
 });
