@@ -29,6 +29,6 @@ router.get("/:id/appointments", async (req, res) => {
 });
 
 router.get("/:id/patients", async (req, res) => {
-  const doctors = await getPatientsByDoctorId(req.doctor.id);
-  res.send(doctors);
+  const patients = await getPatientsByDoctorId(req.doctor.id);
+  res.send(patients);
 });
